@@ -35,7 +35,7 @@ const [searchData, setSearcData]= useState([])
 
 const {serverUrl} = useContext(dataContext)
 
-const handelListing = async (e)=>{
+const handelListing = async ()=>{
    setAdding(true)
   try {
     let formdata = new FormData()
@@ -49,9 +49,7 @@ const handelListing = async (e)=>{
     formdata.append("landMark",landMark)
     formdata.append("category",category)
 
-    let result = await axios.post(serverUrl + "/api/listing/add" ,formdata ,{withCredentials:true})
-    console.log(result);
-    
+    await axios.post(serverUrl + "/api/listing/add" ,formdata ,{withCredentials:true})
     setAdding(false)
     navigate("/")
     toast.success("AddListing Successfully!")
@@ -71,20 +69,18 @@ const handelListing = async (e)=>{
 
 
   } catch (error) {
-    console.log(error);
      setAdding(false)
-      toast.error(error.response.data.message)
+      toast.error(error.response?.data?.message || "Unable to add listing. Check that the backend is running.")
   }
 }
 
 const handelViewCard = async (id)=>{
   try {
     let result = await axios.get(serverUrl + `/api/listing/findlistingbyid/${id}`,{withCredentials:true})
-    console.log(result.data)
     setCardDetails(result.data)
     navigate("/viewcard")
-  } catch (error) {
-    console.log(error)
+  } catch {
+    setCardDetails(null)
   }
 }
 
@@ -93,9 +89,9 @@ const getListing = async ()=>{
     let result = await axios.get(serverUrl + "/api/listing/get", {withCredentials:true})
 setAddListingData(result.data)
 setNewAddListingData(result.data)
-  } catch (error) {
-    console.log(error);
-    
+  } catch {
+    setAddListingData([])
+    setNewAddListingData([])
   }
 }
 
@@ -103,10 +99,8 @@ const handelSearch = async (data)=>{
   try {
     let result = await axios.get(serverUrl + `/api/listing/search?query=${data}`)
     setSearcData(result.data)
-  } catch (error) {
-      setSearcData(null)
-      console.log(error);
-      
+  } catch {
+      setSearcData([])
   }
 }
 

@@ -1,6 +1,6 @@
 import React, { useContext, useEffect, useState } from 'react'
 import { FaArrowLeftLong } from "react-icons/fa6";
-import { useNavigate } from 'react-router-dom';
+import { Navigate, useNavigate } from 'react-router-dom';
 import { listingData } from '../context/ListingContext';
 import { userDataContext } from '../context/UserContext';
 import { RxCross2 } from "react-icons/rx";
@@ -11,20 +11,20 @@ import { bookingDataContext } from '../context/BookingContext';
 import { toast } from 'react-toastify';
 
 const ViewCard = () => {
-    let { cardDetails, setCardDetails, deleting, setDeleting } = useContext(listingData)
+    let { cardDetails, deleting, setDeleting } = useContext(listingData)
     const { userData } = useContext(userDataContext)
     const [updatepopup, setUpdatepopup] = useState(false)
     const [bookingpopup, setBookingpopup] = useState(false)
     let { serverUrl } = useContext(dataContext)
     const navigate = useNavigate()
-    const [title, setTitle] = useState(cardDetails.title)
+    const [title, setTitle] = useState(cardDetails?.title || "")
     const [backendImage1, setBackendImage1] = useState("")
     const [backendImage2, setBackendImage2] = useState("")
     const [backendImage3, setBackendImage3] = useState("")
-    const [rent, setRent] = useState(cardDetails.rent)
-    const [city, setCity] = useState(cardDetails.city)
-    const [landMark, setLandMark] = useState(cardDetails.landMark)
-    const [description, setDescription] = useState(cardDetails.description)
+    const [rent, setRent] = useState(cardDetails?.rent || "")
+    const [city, setCity] = useState(cardDetails?.city || "")
+    const [landMark, setLandMark] = useState(cardDetails?.landMark || "")
+    const [description, setDescription] = useState(cardDetails?.description || "")
     let { updating, setUpdating } = useContext(listingData)
     let [minDate, setMinDate]= useState("")
     let {
@@ -34,23 +34,22 @@ checkOut,
 setCheckOut,
 total,
 setTotal,
-nignt,
+nights,
 setNight,
 handelBooking,
-booking,
-setBooking
+booking
 }= useContext(bookingDataContext)
 
 
  useEffect(()=>{
-if(checkIn && checkOut){
+ if(cardDetails && checkIn && checkOut){
     let inDate = new Date(checkIn)
     let outDate = new Date(checkOut)
     let n =( outDate - inDate) / (24*60*60*1000)
     setNight(n)
 
-    let airBnbCharge = (cardDetails.rent * (7/100))
-    let tax = (cardDetails.rent * (7/100))
+    let airBnbCharge = n > 0 ? cardDetails.rent * n * (7/100) : 0
+    let tax = n > 0 ? cardDetails.rent * n * (7/100) : 0
 
     if(n>0) {
         setTotal((cardDetails.rent * n) + airBnbCharge + tax)
@@ -75,8 +74,7 @@ if(checkIn && checkOut){
             formdata.append("landMark", landMark)
 
 
-            let result = await axios.post(serverUrl + `/api/listing/update/${cardDetails._id}`, formdata, { withCredentials: true })
-            console.log(result);
+            await axios.post(serverUrl + `/api/listing/update/${cardDetails._id}`, formdata, { withCredentials: true })
             setUpdating(false)
  toast.success("Update listing Successfully!")
             navigate("/")
@@ -90,7 +88,6 @@ if(checkIn && checkOut){
                 setLandMark("")
 
         } catch (error) {
-            console.log(error);
             setUpdating(false)
              toast.error(error.response.data.message)
 
@@ -100,13 +97,11 @@ if(checkIn && checkOut){
     const handeldeletelisting = async () => {
         setDeleting(true)
         try {
-            let result = await axios.delete(serverUrl + `/api/listing/delete/${cardDetails._id}`, { withCredentials: true })
-            console.log(result.data);
+            await axios.delete(serverUrl + `/api/listing/delete/${cardDetails._id}`, { withCredentials: true })
              toast.success("Delete listing Successfully!")
-            navigate("/ ")
+             navigate("/")
             setDeleting(false)
         } catch (error) {
-            console.log(error);
             setDeleting(false)
         toast.error(error.response.data.message)
 
@@ -131,10 +126,10 @@ if(checkIn && checkOut){
 
 useEffect(()=>{
 let today = new Date().toISOString().split('T')[0]
-console.log(today);
-
 setMinDate(today)
 },[])
+
+    if (!cardDetails) return <Navigate to="/" />
 
     return (
         <div className='w-[100%] h-[100vh] bg-white flex items-center justify-center gap-[10px] flex-col overflow-auto relative '>
@@ -163,15 +158,15 @@ setMinDate(today)
                 </div>
             </div>
 
-            <div className='ww-[95%] flex items-start justify-start text-[18px] md:w-[80%] md:text-[25px]'>
+            <div className='w-[95%] flex items-start justify-start text-[18px] md:w-[80%] md:text-[25px]'>
                 {`${cardDetails.title.toUpperCase()} ${cardDetails.category.toUpperCase()} , ${cardDetails.landMark.toUpperCase()}`}
             </div>
 
-            <div className='ww-[95%] flex items-start justify-start text-[18px] md:w-[80%] md:text-[25px]'>
+            <div className='w-[95%] flex items-start justify-start text-[18px] md:w-[80%] md:text-[25px]'>
                 {`${cardDetails.description}`}
             </div>
 
-            <div className='ww-[95%] flex items-start justify-start text-[18px] md:w-[80%] md:text-[25px]'>
+            <div className='w-[95%] flex items-start justify-start text-[18px] md:w-[80%] md:text-[25px]'>
                 {`${cardDetails.rent}/day`}
             </div>
 
@@ -180,8 +175,8 @@ setMinDate(today)
                 {cardDetails.host == userData._id && <button className='px-[30px] py-[10px] bg-red-500 text-white text-[18px] md:px-[100px] rounded-lg text-nowrap' onClick={() => setUpdatepopup(pre => !pre)}>
                     Edit listing   </button>
                 }
-                {cardDetails.host != userData._id && <button className='px-[30px] py-[10px] bg-red-500 text-white text-[18px] md:px-[100px] rounded-lg text-nowrap' onClick={() => setBookingpopup(pre => !pre)}>
-                    Reserve   </button>}
+                {cardDetails.host != userData._id && <button className='px-[30px] py-[10px] bg-red-500 text-white text-[18px] md:px-[100px] rounded-lg text-nowrap disabled:bg-gray-400 disabled:cursor-not-allowed' disabled={cardDetails.isBooked} onClick={() => setBookingpopup(pre => !pre)}>
+                    {cardDetails.isBooked ? "Already Booked" : "Reserve"}   </button>}
             </div>
 
             {/* update listing */}
@@ -214,7 +209,7 @@ setMinDate(today)
                     <div className='w-[90%] flex items-start justify-start flex-col gap-[10px] mt-[30px]'>
                         <label htmlFor="img1" className='text-[20px]'>Image1</label>
                         <div className='flex items-center justify-start w-[90%] h-[40px] border-[#555656] border-2 rounded-[10px]'>
-                            <input type="file" id='img1' className='w-[100%]  text-[15px] px-[20px]' required onChange={handelImg1} />
+                            <input type="file" id='img1' className='w-[100%]  text-[15px] px-[20px]' onChange={handelImg1} />
                         </div>
                     </div>
 
@@ -222,7 +217,7 @@ setMinDate(today)
                     <div className='w-[90%] flex items-start justify-start flex-col gap-[10px] mt-[30px]'>
                         <label htmlFor="img2" className='text-[20px]'>Image2</label>
                         <div className='flex items-center justify-start w-[90%] h-[40px] border-[#555656] border-2 rounded-[10px]'>
-                            <input type="file" id='img2' className='w-[100%]  text-[15px] px-[20px]' required onChange={handelImg2} />
+                            <input type="file" id='img2' className='w-[100%]  text-[15px] px-[20px]' onChange={handelImg2} />
                         </div>
                     </div>
 
@@ -230,7 +225,7 @@ setMinDate(today)
                     <div className='w-[90%] flex items-start justify-start flex-col gap-[10px] mt-[30px]'>
                         <label htmlFor="img3" className='text-[20px]'>Image3</label>
                         <div className='flex items-center justify-start w-[90%] h-[40px] border-[#555656] border-2 rounded-[10px]'>
-                            <input type="file" id='img3' className='w-[100%]  text-[15px] px-[20px]' required onChange={handelImg3} />
+                            <input type="file" id='img3' className='w-[100%]  text-[15px] px-[20px]' onChange={handelImg3} />
                         </div>
                     </div>
 
@@ -276,7 +271,7 @@ setMinDate(today)
 
                     <div className='w-[90%] flex flex-col md:flex-row items-center justify-start md:items-start md:justify-center gap-[10px] mt-[40px]'>
                         <label htmlFor="checkout" className='text-[18px] md:text-[20px]'>CheckOut</label>
-                        <input type="date"  min={minDate} id='checkout' className='border-[#555656] border-2 w-[200px] h-[40px] rounded-[10px] bg-transparent
+                        <input type="date"  min={checkIn || minDate} id='checkout' className='border-[#555656] border-2 w-[200px] h-[40px] rounded-[10px] bg-transparent
                          px-[10px] text-[15px] md:text-[18px]' required value={checkOut} onChange={(e)=> setCheckOut(e.target.value)}  />
                     </div>
 
@@ -308,18 +303,18 @@ setMinDate(today)
 <div className='w-[95%] h-[60%] border-[1px] border-[#9b9b9b] rounded-lg flex justify-start items-start p-[20px] gap-[15px] flex-col'>
 <h1 className='text-[22px] font-semibold'>Booking price -</h1>
 <p className='w-[100%] flex justify-between items-center px-[20px]'>
-    <span className='font-semibold'>{`${cardDetails.rent} X ${nignt} nignts`} </span>
-    <span>{cardDetails.rent * nignt}</span>
+    <span className='font-semibold'>{`${cardDetails.rent} X ${nights} nights`} </span>
+    <span>{cardDetails.rent * nights}</span>
 </p>
 
 <p className='w-[100%] flex justify-between items-center px-[20px]'>
     <span className='font-semibold'>Tax </span>
-    <span>{`${cardDetails.rent * 7/100}`}</span>
+    <span>{Math.floor(cardDetails.rent * nights * 7/100)}</span>
 </p>
 
 <p className='w-[100%] flex justify-between items-center px-[20px] border-b-[1px] border-gray-500 pb-[10px]'>
     <span className='font-semibold '>Airbnb Charge </span>
-    <span>{cardDetails.rent * 7/100}</span>
+    <span>{Math.floor(cardDetails.rent * nights * 7/100)}</span>
 </p>
 
 <p className='w-[100%] flex justify-between items-center px-[20px]'>

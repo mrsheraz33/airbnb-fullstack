@@ -96,3 +96,47 @@ Welcome to House Rent System, a modern, responsive, and fully functional web app
    - Update or delete house listings  
    - Manage users and bookings  
 
+## Environment setup
+
+Copy the example environment files and fill in your own values:
+
+- `backend/.env.example` -> `backend/.env`
+- `frontend/.env.example` -> `frontend/.env`
+
+Backend variables:
+
+- `PORT` - backend port (default: `3000`)
+- `MONGODB_URL` - MongoDB connection string
+- `JWT_SECRET` - JWT signing secret
+- `CLOUDINARY_CLOUD_NAME` - Cloudinary cloud name
+- `CLOUDINARY_API_KEY` - Cloudinary API key
+- `CLOUDINARY_API_SECRET` - Cloudinary API secret
+- `FRONTEND_URL` - allowed frontend origin (default: `http://localhost:5173`)
+- `NODE_ENV` - `development` or `production`
+
+Frontend variable:
+
+- `VITE_SERVER_URL` - backend base URL (default: `http://localhost:3000`)
+
+Cloudinary is optional for local development. When all three Cloudinary values
+are configured, listing images upload to Cloudinary; otherwise the backend
+stores and serves them locally from its `public` directory under `/uploads`.
+
+## Run locally
+
+Backend:
+
+```bash
+cd backend
+npm install
+npm run dev
+```
+
+Frontend:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+

@@ -55,6 +55,24 @@ const listingSchems = new mongoose.Schema({
         default:0
 
     },
+    ratingsCount: {
+        type: Number,
+        default: 0,
+        min: 0
+    },
+    ratedBy: [{
+        user: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "User",
+            required: true
+        },
+        rating: {
+            type: Number,
+            required: true,
+            min: 0,
+            max: 5
+        }
+    }],
     isBooked: {
         type: Boolean,
         default: false,

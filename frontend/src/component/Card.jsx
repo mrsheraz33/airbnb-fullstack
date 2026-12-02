@@ -7,7 +7,7 @@ import { GiConfirmed } from 'react-icons/gi';
 import {FcCancel} from "react-icons/fc"
 import { bookingDataContext } from '../context/BookingContext';
 
-function Card({title,landMark,image1,image2,image3,rent,city,id,ratings,isBooked,host}) {
+function Card({title,landMark,image1,image2,image3,rent,city,id,ratings,isBooked,host,guest}) {
 const {userData} = useContext(userDataContext)
 let {handelViewCard} = useContext(listingData)
 const navigate = useNavigate()
@@ -31,7 +31,7 @@ const handelClick = ()=>{
      <GiConfirmed  className='w-[20px] h-[20px] text-[green]'/> Booked
       </div>}
 
-{isBooked && host == userData?._id &&  <div className='text-[red] bg-white rounded-lg absolute flex items-center justify-center right-1 top-12
+{isBooked && (host == userData?._id || guest == userData?._id) &&  <div className='text-[red] bg-white rounded-lg absolute flex items-center justify-center right-1 top-12
       gap-[5px] p-[5px] ' onClick={()=> setPopUp(true)}>
 <FcCancel className='w-[20px] h-[20px]'/> 
 Cancel Booking

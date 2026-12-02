@@ -12,7 +12,7 @@ const BookingContext = ({children}) => {
 let [checkIn, setCheckIn]=useState("")
 let [checkOut, setCheckOut]=useState("")
 let [total, setTotal]=useState(0)
-let [nignt, setNight]=useState(0)
+let [nights, setNight]=useState(0)
 const {serverUrl} = useContext(dataContext)
 const {getListing } = useContext(listingData)
 const {getCurrentUser } = useContext(userDataContext)
@@ -25,19 +25,16 @@ const handelBooking = async (id)=>{
   try {
     let result = await axios.post(serverUrl + `/api/booking/create/${id}`, {
       checkIn,
-      checkOut,
-      totalRent: total 
+      checkOut
     },{withCredentials:true})
     await getCurrentUser()
     await getListing()
     setBookingData(result.data)
-    console.log(result.data);
      toast.success("Booking Successfully!")
      setBooking(false)
-     navigate("/booked")
+     navigate("/booked", { state: { listingId: id } })
     
   } catch (error) {
-    console.log(error);
      setBookingData(null)
      setBooking(false)
         toast.error(error.response.data.message)
@@ -46,15 +43,12 @@ const handelBooking = async (id)=>{
 
 const cancelBooking = async (id) =>{
     try {
-    let result = await axios.delete(serverUrl + `/api/booking/cancel/${id}`
+    await axios.delete(serverUrl + `/api/booking/cancel/${id}`
     ,{withCredentials:true})
     await getCurrentUser()
     await getListing()
-    setBookingData(result.data)
-    console.log(result.data);
      toast.success("Cancel bookig Successfully!")
   } catch (error) {
-    console.log(error);
      setBookingData(null)
     toast.error(error.response.data.message)
   }
@@ -67,7 +61,7 @@ checkOut,
 setCheckOut,
 total,
 setTotal,
-nignt,
+nights,
 setNight,
 bookingData, 
 setBookingData,

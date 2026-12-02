@@ -11,17 +11,24 @@ import MyListing from './pages/MyListing'
 import ViewCard from './pages/ViewCard'
 import MyBooking from './pages/MyBooking'
 import Booked from './pages/Booked'
-import {ToastContainer, toast} from "react-toastify"
+import {ToastContainer} from "react-toastify"
+
+const NotFound = () => (
+  <div className='w-[100vw] h-[100vh] flex flex-col items-center justify-center gap-4'>
+    <h1 className='text-3xl font-semibold'>404 - Page Not Found</h1>
+  </div>
+)
 
 const App = () => {
-const {userData} = useContext(userDataContext)
+const {userData, loading} = useContext(userDataContext)
+  if (loading) return <div className='w-[100vw] h-[100vh] flex items-center justify-center'>Loading...</div>
   return (
     <div>
       <ToastContainer/>
 <Routes>
   <Route path='/' element={<Home/>}/>
-  <Route path='/signup' element={<Signup/>}/>
-  <Route path='/login' element={<Login/>}/>
+  <Route path='/signup' element={userData ? <Navigate to="/" /> : <Signup/>}/>
+  <Route path='/login' element={userData ? <Navigate to="/" /> : <Login/>}/>
   <Route path='/listing'
    element={userData ? <Listing/> : <Navigate to={"/"}/> }/>
   <Route path='/listing2'
@@ -36,7 +43,7 @@ const {userData} = useContext(userDataContext)
    element={userData  ? <MyBooking/> : <Navigate to={"/"}/> }/>
           <Route path='/booked'
    element={userData  ? <Booked/> : <Navigate to={"/"}/> }/>
-
+  <Route path='*' element={<NotFound/>}/>
 
 </Routes>
 

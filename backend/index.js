@@ -7,21 +7,36 @@ dotenv.config()
 import cors from "cors"
 import listingRouter from "./routers/listing.route.js"
 import bookingRouter from "./routers/booking.route.js"
+import path from "path"
 
 let app = express()
 app.use(express.json())
 app.use(cookieParser())
 app.use(cors({
-    origin:"http://localhost:5173",
+    origin: process.env.FRONTEND_URL,
     credentials:true
 }))
+app.use("/uploads", express.static(path.join(process.cwd(), "public")))
 
 app.use("/api/user" ,authRouter)
 app.use("/api/listing",listingRouter)
 app.use("/api/booking", bookingRouter)
-const port = process.env.PORT || 2000
+app.use((req, res) => {
+    res.status(404).json({ message: "Route not found" })
+})
+app.use((error, req, res, next) => {
+    if (res.headersSent) return next(error)
+    res.status(error.status || 500).json({ message: error.message || "Internal server error" })
+})
+const port = process.env.PORT || 3000
 
-app.listen(port, ()=>{
-    dbConnect()
-    console.log(`server is started at ${port} port`);
+dbConnect().then(() => {
+    const server = app.listen(port)
+    server.on("error", (error) => {
+        console.error(`Backend server failed to start: ${error.message}`)
+        process.exitCode = 1
+    })
+}).catch((error) => {
+    console.error(`MongoDB connection failed: ${error.message}`)
+    process.exitCode = 1
 })

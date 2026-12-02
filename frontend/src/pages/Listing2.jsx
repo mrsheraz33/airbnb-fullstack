@@ -18,7 +18,7 @@ const Listing2 = () => {
   return (
     <div className='w-[100%] h-[100vh] bg-white flex items-center justify-center relative  overflow-auto'>
       <div className='w-[50px] h-[50px] bg-[red] cursor-pointer absolute top-[5%] left-[20px] rounded-full 
-           flex items-center justify-center text-2xl' onClick={() => navigate("/listing3")}>
+           flex items-center justify-center text-2xl' onClick={() => navigate("/listing")}>
         <FaArrowLeftLong color='white' />
       </div>
       <div className='w-[200px] h-[50px] text-[20px] bg-[#f14242] text-white flex items-center justify-center rounded-[30px] absolute

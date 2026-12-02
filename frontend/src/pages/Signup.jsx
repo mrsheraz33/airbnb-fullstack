@@ -12,26 +12,28 @@ const Signup = () => {
     const [show, setShow] =useState(false)
     const navigate = useNavigate()
     const {serverUrl} = useContext(dataContext)
-    const {userData, setUserdata} =  useContext(userDataContext)
+    const {setUserdata} =  useContext(userDataContext)
     const [userName,setUserName] = useState("")
     const [email,setEmail] = useState("")
     const [password,setPassword] = useState("")
+    const [submitting,setSubmitting] = useState(false)
 
     const handelSignup = async (e)=>{
       try {
         e.preventDefault()
+        setSubmitting(true)
         let result = await axios.post(serverUrl + "/api/user/signup" ,{
           userName,
           email,
           password
         },{withCredentials:true})
-        console.log(result);
         setUserdata(result.data)
         navigate("/")
         toast.success("signup Successfully!")
       } catch (error) {
-        console.log("Error" , error.message);
-        toast.error("Somethings went Wrong!")
+        toast.error(error.response?.data?.message || "Something went wrong!")
+      } finally {
+        setSubmitting(false)
       }
     }
 
@@ -58,7 +60,7 @@ const Signup = () => {
               { !show && <FaEye className='w-[22px] h-[22px] absolute right-[12%] bottom-[10px] cursor-pointer' onClick={()=> setShow(pre => !pre)}/> }
            {show &&   <IoMdEyeOff className='w-[22px] h-[22px] absolute right-[12%] bottom-[10px] cursor-pointer' onClick={()=> setShow(pre => !pre)}/>}
             </div>
-            <button className='px-[50px] py-[10px] bg-red-500 text-white text-[18px] md:px-[100px] rounded-xl mb-[10px]'>SignUp</button>
+            <button disabled={submitting} className='px-[50px] py-[10px] bg-red-500 text-white text-[18px] md:px-[100px] rounded-xl mb-[10px] disabled:opacity-60'>{submitting ? "Signing up..." : "SignUp"}</button>
             <p className='text-black '> Already have an account ? <span className='text-[#ff2b2b] cursor-pointer hover:opacity-85' onClick={()=> navigate("/login")}>Login</span></p>
         </form>
     </div>

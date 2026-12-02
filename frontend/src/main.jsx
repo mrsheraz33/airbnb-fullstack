@@ -9,7 +9,7 @@ import ListingContext from './context/ListingContext.jsx'
 import BookingContext from './context/BookingContext.jsx'
 
 createRoot(document.getElementById('root')).render(
-
+  <StrictMode>
     <BrowserRouter>  
     < AuthContext>
     <ListingContext>
@@ -21,4 +21,5 @@ createRoot(document.getElementById('root')).render(
      </ListingContext>
      </AuthContext>
     </BrowserRouter>
+  </StrictMode>
 )

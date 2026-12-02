@@ -12,25 +12,27 @@ const Login = () => {
   const [show, setShow] =useState(false)
   const navigate = useNavigate()
       const {serverUrl} = useContext(dataContext)
-      const {userData, setUserdata} =  useContext(userDataContext)
+      const {setUserdata} =  useContext(userDataContext)
     const [email,setEmail] = useState("")
     const [password,setPassword] = useState("")
+    const [submitting,setSubmitting] = useState(false)
 
     const handelLogin = async (e)=>{
       try {
         e.preventDefault()
+        setSubmitting(true)
         let result = await axios.post(serverUrl + "/api/user/login" ,{
           email,
           password
         },{withCredentials:true})
-        console.log(result.data);
         setUserdata(result.data)
         navigate("/")
              toast.success("Login Successfully!")
               
       } catch (error) {
-        console.log("Error" , error.message);
-         toast.error(error.response.data.message)
+         toast.error(error.response?.data?.message || "Login failed")
+      } finally {
+        setSubmitting(false)
       }
     }
  
@@ -53,7 +55,7 @@ const Login = () => {
                { !show && <FaEye className='w-[22px] h-[22px] absolute right-[12%] bottom-[10px] cursor-pointer' onClick={()=> setShow(pre => !pre)}/> }
             {show &&   <IoMdEyeOff className='w-[22px] h-[22px] absolute right-[12%] bottom-[10px] cursor-pointer' onClick={()=> setShow(pre => !pre)}/>}
              </div>
-             <button className='px-[50px] py-[10px] bg-red-500 text-white text-[18px] md:px-[100px] rounded-xl mb-[10px]'>Login</button>
+             <button disabled={submitting} className='px-[50px] py-[10px] bg-red-500 text-white text-[18px] md:px-[100px] rounded-xl mb-[10px] disabled:opacity-60'>{submitting ? "Logging in..." : "Login"}</button>
                        <p className='text-black '>You want to create a new account ? <span className='text-[#ff2b2b] cursor-pointer hover:opacity-85'  onClick={()=> navigate("/signup")}>Signup</span></p>
          </form>
      </div>

@@ -5,7 +5,7 @@ import { userDataContext } from '../context/UserContext';
 import Card from '../component/Card';
 
 function MyListing() {
-let {userData, setUserdata} = useContext(userDataContext)
+let {userData} = useContext(userDataContext)
 const navigate = useNavigate()
 
   return (
@@ -21,10 +21,10 @@ My Listing
 </div>
 
 <div className='w-[100%] h-[90%] flex items-center justify-center gap-[25px] flex-wrap mt-[30px]' >
-{userData.listing.map((list)=> (
+{userData?.listing?.length ? userData.listing.map((list)=> (
   <Card key={list._id } title={list.title} landMark={list.landMark} city={list.city} image1={list.image1}
-  image2={list.image2} image3={list.image3} rent={list.rent} id={list._id} isBooked={list.isBooked} host={list.host}  ratings={list.ratings}/>
-))} 
+  image2={list.image2} image3={list.image3} rent={list.rent} id={list._id} isBooked={list.isBooked} host={list.host} guest={list.guest} ratings={list.ratings}/>
+)) : <div className='flex flex-col items-center gap-4'><p className='text-xl'>No listings yet</p><button className='px-6 py-2 bg-red-500 text-white rounded-lg' onClick={()=>navigate("/listing")}>List your home</button></div>}
 </div>
 
     </div>

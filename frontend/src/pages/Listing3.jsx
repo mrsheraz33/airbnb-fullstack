@@ -8,32 +8,16 @@ const Listing3 = () => {
 
     const {
         title,
-        setTitle,
         description,
-        setDescription,
         frontentImage1,
-        setFrontentImage1,
         frontentImage2,
-        setFrontentImage2,
         frontentImage3,
-        setFrontentImage3,
-        backendImage1,
-        setBackendImage1,
-        backendImage2,
-        setBackendImage2,
-        backendImage3,
-        setBackendImage3,
         rent,
-        setRent,
         landMark,
-        setLandMark,
         city,
-        setCity,
         category,
-        setCatego,
         handelListing,
-        adding,
-        setAdding
+        adding
     } = useContext(listingData)
 
     return (
@@ -63,15 +47,15 @@ const Listing3 = () => {
                 </div>
             </div>
 
-            <div className='ww-[95%] flex items-start justify-start text-[18px] md:w-[80%] md:text-[25px]'>
+            <div className='w-[95%] flex items-start justify-start text-[18px] md:w-[80%] md:text-[25px]'>
                 {`${title.toUpperCase()} ${category.toUpperCase()} , ${landMark.toUpperCase()}`}
             </div>
 
-            <div className='ww-[95%] flex items-start justify-start text-[18px] md:w-[80%] md:text-[25px]'>
+            <div className='w-[95%] flex items-start justify-start text-[18px] md:w-[80%] md:text-[25px]'>
                 {`${description.toUpperCase()}`}
             </div>
 
-            <div className='ww-[95%] flex items-start justify-start text-[18px] md:w-[80%] md:text-[25px]'>
+            <div className='w-[95%] flex items-start justify-start text-[18px] md:w-[80%] md:text-[25px]'>
                 {`${rent}/day`}
             </div>
 

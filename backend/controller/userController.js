@@ -12,23 +12,25 @@ export const signUp = async (req, res) => {
             return res.status(400).json({ message: "User is Already exist" })
         }
 
-        let hassedPassword = await bcrypt.hash(password, 10)
+        let hashedPassword = await bcrypt.hash(password, 10)
 
         const user = await User.create({
             userName,
             email,
-            password: hassedPassword
+            password: hashedPassword
         })
 
         let token = genToken(user._id)
         res.cookie("token", token, {
             httpOnly: true,
-            secure: true,
-            sameSite: "none",
+            secure: process.env.NODE_ENV === "production",
+            sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
             maxAge: 7 * 24 * 60 * 60 * 1000
         })
 
-        return res.status(201).json(user)
+        const safeUser = user.toObject()
+        delete safeUser.password
+        return res.status(201).json(safeUser)
 
     } catch (error) {
         return res.status(500).json({ message: error?.message || `Internal server error ${error}` })
@@ -52,12 +54,14 @@ export const logIn = async (req, res) => {
         let token = genToken(existUser._id)
         res.cookie("token", token, {
             httpOnly: true,
-            secure: true,
-       sameSite:  "none",
+            secure: process.env.NODE_ENV === "production",
+            sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
             maxAge: 7 * 24 * 60 * 60 * 1000
         })
 
-        return res.status(201).json(existUser)
+        const safeUser = existUser.toObject()
+        delete safeUser.password
+        return res.status(201).json(safeUser)
     } catch (error) {
         return res.status(500).json({ message: error?.message || `Internal server error ${error}`})
     }

@@ -12,17 +12,11 @@ const Listing = () => {
         setTitle,
         description,
         setDescription,
-        frontentImage1,
         setFrontentImage1,
-        frontentImage2,
         setFrontentImage2,
-        frontentImage3,
         setFrontentImage3,
-        backendImage1,
         setBackendImage1,
-        backendImage2,
         setBackendImage2,
-        backendImage3,
         setBackendImage3,
         rent,
         setRent,
@@ -30,8 +24,6 @@ const Listing = () => {
         setLandMark,
         city,
         setCity,
-        category,
-        setCatego
     } = useContext(listingData)
 
     const handelImg1 = (e) => {
@@ -77,7 +69,7 @@ top-[5%] right-[10px] shadow-lg'>
 
                 <div className='w-[90%] flex items-start justify-start flex-col gap-[10px] mt-[30px]'>
                     <label htmlFor="des" className='text-[20px]'>Description</label>
-                    <textarea id="des" className='w-[90%] h-[80px] border-[2px] border-[#666666] rounded-lg text-[18px] px-[20px]' placeholder='Write description' value={description} onChange={(e)=> setDescription(e.target.value) }></textarea>
+                    <textarea id="des" className='w-[90%] h-[80px] border-[2px] border-[#666666] rounded-lg text-[18px] px-[20px]' placeholder='Write description' required value={description} onChange={(e)=> setDescription(e.target.value) }></textarea>
                 </div>
 
                 <div className='w-[90%] flex items-start justify-start flex-col gap-[10px] mt-[30px]'>

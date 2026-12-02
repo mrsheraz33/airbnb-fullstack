@@ -1,12 +1,13 @@
 import React, { useContext,  useState } from 'react'
 import { GiConfirmed } from 'react-icons/gi';
 import { bookingDataContext } from '../context/BookingContext';
-import { useNavigate } from 'react-router-dom';
+import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import Star from '../component/Star';
 import { dataContext } from '../context/AuthContext';
 import axios from 'axios';
 import { listingData } from '../context/ListingContext';
 import { userDataContext } from '../context/UserContext';
+import { toast } from 'react-toastify';
 
 function Booked() {
 
@@ -14,20 +15,22 @@ function Booked() {
     const navigate = useNavigate()
     const [star,setStar]= useState(null)
     let {serverUrl }= useContext(dataContext)
-    let {getListing ,cardDetails} = useContext(listingData)
+    let {getListing} = useContext(listingData)
     let {getCurrentUser } = useContext(userDataContext)
+    const location = useLocation()
+    const bookedListingId = location.state?.listingId
+    if (!bookingData || !bookedListingId) return <Navigate to="/" />
  
 const handelRatings = async (id)=>{
     try {
-        let result = await axios.post(serverUrl + `/api/listing/ratings/${id}`,{
+        await axios.post(serverUrl + `/api/listing/ratings/${id}`,{
             ratings:star
         },{withCredentials:true})
       await  getListing()
        await getCurrentUser()
-       console.log(result);
        navigate("/")
     } catch (error) {
-              console.log(error);
+              toast.error(error.response?.data?.message || "Unable to submit rating")
     }
 }
 
@@ -37,8 +40,6 @@ const handelRatings = async (id)=>{
 
     const handelStar = async(value)=>{
         setStar(value)
-        console.log(  "You rated",value);
-        
     }
 
 
@@ -78,7 +79,10 @@ border-[#b5b5b5] flex-col gap-[20px] p-[20px] md:w-[80%] rounded-lg' >
     <h1 className='text-[18px]'>{star} Out of 5 Rating</h1>
 <Star onRate={handelStar}/>
 <button className='px-[30px] py-[10px] bg-[red] text-white text-[18px] md:px-[100px] rounded-lg
-text-nowrap' onClick={()=> handelRatings(cardDetails._id) }>Submit</button>
+text-nowrap' onClick={()=> {
+  if (!star) return toast.error("Please select a star rating")
+  handelRatings(bookedListingId)
+}}>Submit</button>
 </div>
 
 <button className='px-[30px] py-[10px] bg-[red] text-white text-[18px] md:px-[100px] rounded-lg

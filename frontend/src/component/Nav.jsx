@@ -13,10 +13,10 @@ import { SiHomeassistantcommunitystore } from "react-icons/si";
 import { FaTreeCity } from "react-icons/fa6";
 import { IoBedOutline } from "react-icons/io5";
 import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
 import { dataContext } from '../context/AuthContext';
 import { userDataContext } from "../context/UserContext"
 import { listingData } from '../context/ListingContext';
+import axios from 'axios';
 
 
 const Nav = () => {
@@ -25,17 +25,18 @@ const Nav = () => {
   const navigate = useNavigate()
   let { serverUrl } = useContext(dataContext)
   const { userData, setUserdata } = useContext(userDataContext)
-  const { addnewlistingData, setNewAddListingData, addlistingData, setAddListingData ,handelSearch,
+  const { setNewAddListingData, addlistingData, handelSearch,
 searchData,handelViewCard} = useContext(listingData)
+const { setSearcData } = useContext(listingData)
 let [input, setInput]= useState("")
 
   const handelLogout = async () => {
     try {
-      let result = await axios.post(serverUrl + "/api/user/logout", {
+      await axios.post(serverUrl + "/api/user/logout", {
       }, { withCredentials: true })
       setUserdata(null)
-    } catch (error) {
-      console.log(error);
+    } catch {
+      setUserdata(null)
     }
   }
 
@@ -66,8 +67,9 @@ setNewAddListingData(addlistingData.filter((list) => list.category === category)
     
   }
 
-  const handelClick = (id   )=>{ 
+  const handelClick = (id)=>{ 
     if(userData){
+          setInput("")
         handelViewCard(id)
     }else{
         navigate("/login")
@@ -75,13 +77,18 @@ setNewAddListingData(addlistingData.filter((list) => list.category === category)
 }
 
 useEffect(()=>{
- handelSearch(input)
+ if (!input.trim()) {
+  setSearcData([])
+  return
+ }
+ const timeoutId = setTimeout(()=> handelSearch(input.trim()), 400)
+ return ()=> clearTimeout(timeoutId)
 },[input])
 
 
   return (
     <div className='fixed top-0 bg-white z-[20]'>
-      <div className='w-[100vw] min-h-[80px] border-b-[1px] border-[#cdcdcd] px-[20px] md:px- [40px]
+      <div className='w-[100vw] min-h-[80px] border-b-[1px] border-[#cdcdcd] px-[20px] md:px-[40px]
         flex items-center justify-between '>
         <div><img src={logo} className='w-[130px]' /></div>
         <div className='w-[35%] relative  hidden md:block'>
