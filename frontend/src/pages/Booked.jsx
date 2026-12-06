@@ -8,6 +8,7 @@ import axios from 'axios';
 import { listingData } from '../context/ListingContext';
 import { userDataContext } from '../context/UserContext';
 import { toast } from 'react-toastify';
+import Seo from '../component/Seo'
 
 function Booked() {
 
@@ -48,6 +49,7 @@ const handelRatings = async (id)=>{
 
   return (
     <div className='w-[100vw] min-h-[100vh] flex items-center justify-center gap-[10px] bg-slate-200 flex-col'>
+      <Seo title="Booking Confirmed | Airbnb Clone – Thank You for Booking" description="Your booking is confirmed. View booking ID, owner details, and rate your stay." />
 
 <div className='w-[95%] max-w-[500px] h-[400px] bg-white flex items-center justify-center border-[1px] border-[#b5b5b5]
 flex-col gap-[20px] p-[20px] md:w-[80%] rounded-lg'>

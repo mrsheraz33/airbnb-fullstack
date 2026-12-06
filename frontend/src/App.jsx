@@ -12,9 +12,11 @@ import ViewCard from './pages/ViewCard'
 import MyBooking from './pages/MyBooking'
 import Booked from './pages/Booked'
 import {ToastContainer} from "react-toastify"
+import Seo from './component/Seo'
 
 const NotFound = () => (
   <div className='w-[100vw] h-[100vh] flex flex-col items-center justify-center gap-4'>
+    <Seo title="Page Not Found | Airbnb Clone" description="The page you are looking for does not exist." />
     <h1 className='text-3xl font-semibold'>404 - Page Not Found</h1>
   </div>
 )

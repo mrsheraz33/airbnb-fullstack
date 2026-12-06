@@ -9,6 +9,7 @@ import { dataContext } from '../context/AuthContext';
 import {FaStar} from "react-icons/fa";
 import { bookingDataContext } from '../context/BookingContext';
 import { toast } from 'react-toastify';
+import Seo from '../component/Seo'
 
 const ViewCard = () => {
     let { cardDetails, deleting, setDeleting } = useContext(listingData)
@@ -133,6 +134,7 @@ setMinDate(today)
 
     return (
         <div className='w-[100%] h-[100vh] bg-white flex items-center justify-center gap-[10px] flex-col overflow-auto relative '>
+            <Seo title="Property Details | Airbnb Clone – View Photos, Rent & Book" description="View full property details, photos, rent per day, ratings, and book your stay." />
             <div className='w-[50px] h-[50px] bg-[red] cursor-pointer absolute top-[5%] left-[20px] rounded-full 
            flex items-center justify-center text-2xl' onClick={() => navigate("/")}>
                 <FaArrowLeftLong color='white' />

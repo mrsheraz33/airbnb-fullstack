@@ -294,3 +294,14 @@ The backend package defines only a `dev` script:
 ```bash
 npm run dev
 ```
+
+---
+## Author
+
+**Muhammad Sheraz**
+Full Stack AI Engineer
+
+- GitHub: [https://github.com/mrsheraz33](https://github.com/mrsheraz33)
+- LinkedIn: [https://www.linkedin.com/in/muhammad-sheraz-858612385](https://www.linkedin.com/in/muhammad-sheraz-858612385)
+
+---

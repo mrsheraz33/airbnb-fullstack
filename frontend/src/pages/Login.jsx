@@ -7,6 +7,7 @@ import axios from 'axios';
 import { dataContext } from '../context/AuthContext';
 import {userDataContext} from "../context/UserContext"
 import { toast } from 'react-toastify';
+import Seo from '../component/Seo'
 
 const Login = () => {
   const [show, setShow] =useState(false)
@@ -38,6 +39,7 @@ const Login = () => {
  
   return (
      <div className='w-[100vw] h-[100vh] flex items-center justify-center relative'>
+              <Seo title="Login | Airbnb Clone – Access Your Account" description="Log in to manage your listings, bookings, and account on the Airbnb Clone house rent platform." />
               <div className='w-[50px] h-[50px] bg-[red] cursor-pointer absolute top-[10%] left-[20px] rounded-full 
               flex items-center justify-center text-2xl' onClick={()=> navigate("/")}>
                 <FaArrowLeftLong color='white' />

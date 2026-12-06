@@ -2,6 +2,7 @@ import React, { useContext } from 'react'
 import { FaArrowLeftLong } from "react-icons/fa6";
 import { useNavigate } from 'react-router-dom';
 import { listingData } from '../context/ListingContext';
+import Seo from '../component/Seo'
 
 
 
@@ -49,6 +50,7 @@ const Listing = () => {
 
     return (
         <div className='w-[100%] h-[100vh] bg-white flex items-center justify-center relative overflow-auto'>
+            <Seo title="List Your Home | Airbnb Clone – Become a Host" description="Add your property in minutes. Set title, description, photos, rent, and location." />
             <form className='max-w-[900px] w-[90%] h-[550px] flex items-center justify-start flex-col md:items-start mt-[50px] gap-[10px] overflow-auto' onSubmit={(e)=>{e.preventDefault()
                 navigate("/listing2")
             }}>

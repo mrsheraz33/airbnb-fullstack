@@ -3,6 +3,7 @@ import {useNavigate} from "react-router-dom"
 import { FaArrowLeftLong } from "react-icons/fa6";
 import { userDataContext } from '../context/UserContext';
 import Card from '../component/Card';
+import Seo from '../component/Seo'
 
 function MyBooking() {
 let {userData} = useContext(userDataContext)
@@ -10,6 +11,7 @@ const navigate = useNavigate()
 
   return (
      <div className='w-[100vw] min-h-[100vh] flex items-center justify-start flex-col gap-[50px] relative px-[20px]'>
+  <Seo title="My Bookings | Airbnb Clone – Manage Your Reservations" description="See all your current and past bookings on Airbnb Clone." />
   <div className='w-[50px] h-[50px] bg-[red] cursor-pointer absolute top-[10%] left-[20px] rounded-full 
          flex items-center justify-center text-2xl' onClick={()=> navigate("/")}>
            <FaArrowLeftLong color='white' />

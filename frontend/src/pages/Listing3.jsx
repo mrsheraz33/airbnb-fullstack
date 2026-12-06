@@ -2,6 +2,7 @@ import React, { useContext } from 'react'
 import { FaArrowLeftLong } from "react-icons/fa6";
 import { useNavigate } from 'react-router-dom';
 import { listingData } from '../context/ListingContext';
+import Seo from '../component/Seo'
 
 const Listing3 = () => {
     const navigate = useNavigate()
@@ -22,6 +23,7 @@ const Listing3 = () => {
 
     return (
         <div className='w-[100%] h-[100vh] bg-white flex items-center justify-center gap-[10px] flex-col overflow-auto relative '>
+            <Seo title="Review Your Listing | Airbnb Clone" description="Preview your listing before publishing it live on Airbnb Clone." />
             <div className='w-[50px] h-[50px] bg-[red] cursor-pointer absolute top-[5%] left-[20px] rounded-full 
         flex items-center justify-center text-2xl' onClick={() => navigate("/listing2")}>
                 <FaArrowLeftLong color='white' />

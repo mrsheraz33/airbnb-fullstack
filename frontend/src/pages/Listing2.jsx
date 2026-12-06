@@ -10,6 +10,7 @@ import { IoBedOutline } from "react-icons/io5";
 import { GiWoodCabin } from "react-icons/gi";
 import { SiHomeassistantcommunitystore } from "react-icons/si";
 import { listingData } from '../context/ListingContext';
+import Seo from '../component/Seo'
 
 const Listing2 = () => {
   const navigate = useNavigate()
@@ -17,6 +18,7 @@ const Listing2 = () => {
 
   return (
     <div className='w-[100%] h-[100vh] bg-white flex items-center justify-center relative  overflow-auto'>
+      <Seo title="Choose Property Category | Airbnb Clone" description="Select the type of property you are listing: villa, farmhouse, pool house, flat, room, PG, cabin, or shop." />
       <div className='w-[50px] h-[50px] bg-[red] cursor-pointer absolute top-[5%] left-[20px] rounded-full 
            flex items-center justify-center text-2xl' onClick={() => navigate("/listing")}>
         <FaArrowLeftLong color='white' />
