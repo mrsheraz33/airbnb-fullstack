@@ -289,11 +289,12 @@ Vite will print the local frontend URL. With the existing CORS configuration, it
 | `npm run lint` | Run ESLint |
 | `npm run preview` | Preview the built frontend locally |
 
-The backend package defines only a `dev` script:
+## Backend Commands
 
-```bash
-npm run dev
-```
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Start the backend with nodemon |
+| `npm test` | Run backend route-registration and booking regression tests |
 
 ---
 ## Author

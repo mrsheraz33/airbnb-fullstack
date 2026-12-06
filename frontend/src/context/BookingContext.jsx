@@ -30,14 +30,15 @@ const handelBooking = async (id)=>{
     await getCurrentUser()
     await getListing()
     setBookingData(result.data)
+     setCheckIn("")
+     setCheckOut("")
      toast.success("Booking Successfully!")
-     setBooking(false)
      navigate("/booked", { state: { listingId: id } })
-    
   } catch (error) {
      setBookingData(null)
-     setBooking(false)
-        toast.error(error.response.data.message)
+        toast.error(error.response?.data?.message || "Unable to create booking")
+  } finally {
+    setBooking(false)
   }
 }
 
@@ -50,7 +51,7 @@ const cancelBooking = async (id) =>{
      toast.success("Cancel bookig Successfully!")
   } catch (error) {
      setBookingData(null)
-    toast.error(error.response.data.message)
+    toast.error(error.response?.data?.message || "Unable to cancel booking")
   }
 }
 

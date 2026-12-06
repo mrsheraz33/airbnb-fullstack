@@ -260,7 +260,10 @@ setMinDate(today)
 
 
                 <form className='max-w-[450px] w-[90%] h-[450px] overflow-auto bg-[#f7fbfcfe] p-[20px] rounded-lg flex items-center
-                 justify-center flex-col gap-[10px] border-[1px] border-[#dedddd]' onSubmit={(e)=> e.preventDefault()}>
+                 justify-center flex-col gap-[10px] border-[1px] border-[#dedddd]' onSubmit={(e)=> {
+                    e.preventDefault()
+                    handelBooking(cardDetails._id)
+                }}>
                 <h1 className='w-[100%] flex items-center justify-center py-[10px] text-[25px] border-b-[1px] border-[#a3a3a3]'> Confirm & Book</h1>
               <div className=' w-[100%] h-[70%] mt-[10px] rounded-lg p-[10px]'>
                 <h3 className='text-[19px] font-semibold '>Your Trip -</h3>
@@ -273,12 +276,12 @@ setMinDate(today)
 
                     <div className='w-[90%] flex flex-col md:flex-row items-center justify-start md:items-start md:justify-center gap-[10px] mt-[40px]'>
                         <label htmlFor="checkout" className='text-[18px] md:text-[20px]'>CheckOut</label>
-                        <input type="date"  min={checkIn || minDate} id='checkout' className='border-[#555656] border-2 w-[200px] h-[40px] rounded-[10px] bg-transparent
+                        <input type="date"  min={checkIn ? new Date(new Date(`${checkIn}T00:00:00.000Z`).getTime() + 86400000).toISOString().slice(0, 10) : minDate} id='checkout' className='border-[#555656] border-2 w-[200px] h-[40px] rounded-[10px] bg-transparent
                          px-[10px] text-[15px] md:text-[18px]' required value={checkOut} onChange={(e)=> setCheckOut(e.target.value)}  />
                     </div>
 
                     <div className='w-[100%] flex items-center justify-center '>
-                <button className='px-[80px] py-[10px] bg-red-500 text-white text-[18px] md:px-[100px] rounded-xl mb-[20px] text-nowrap mt-[30px]' onClick={()=> handelBooking(cardDetails._id)} disabled={booking} >{booking ? "booking..." : "Book Now"} </button>
+                <button type="submit" className='px-[80px] py-[10px] bg-red-500 text-white text-[18px] md:px-[100px] rounded-xl mb-[20px] text-nowrap mt-[30px]' disabled={booking} >{booking ? "booking..." : "Book Now"} </button>
 
                     </div>
 
@@ -311,17 +314,17 @@ setMinDate(today)
 
 <p className='w-[100%] flex justify-between items-center px-[20px]'>
     <span className='font-semibold'>Tax </span>
-    <span>{Math.floor(cardDetails.rent * nights * 7/100)}</span>
+    <span>{(cardDetails.rent * nights * 7/100).toFixed(2)}</span>
 </p>
 
 <p className='w-[100%] flex justify-between items-center px-[20px] border-b-[1px] border-gray-500 pb-[10px]'>
     <span className='font-semibold '>Airbnb Charge </span>
-    <span>{Math.floor(cardDetails.rent * nights * 7/100)}</span>
+    <span>{(cardDetails.rent * nights * 7/100).toFixed(2)}</span>
 </p>
 
 <p className='w-[100%] flex justify-between items-center px-[20px]'>
     <span className='font-semibold'>Total price </span>
-    <span>{Math.floor(total)}</span>
+    <span>{total.toFixed(2)}</span>
 </p>
 
 </div>
